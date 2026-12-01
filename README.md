@@ -8,6 +8,7 @@ Claude Code skills I use.
 | [copy-formatted](copy-formatted/) | Copy a reply or any part of the conversation to the macOS clipboard as rich text and Markdown, ready to paste. `/copy-formatted this response`. |
 | [copy-next-prompt](copy-next-prompt/) | Write a prompt for the next step you agreed on and copy it to the macOS clipboard, so you can `/clear` and paste it into a fresh session. `/copy-next-prompt`. |
 | [development](development/) | From an issue to a draft PR: asks you every open decision, builds the change test-first in its own worktree, and opens a draft PR. |
+| [remind-me](remind-me/) | Three-line recap of a session when you come back to it: what it was about, whether its memory is saved, and whether you can close it. `/remind-me`. |
 | [review](review/) | A full code review: eleven checks in parallel (tests, spec, bugs, performance, style, comments, refactoring, architecture, consumers, dependencies, description) and a GO / NO GO verdict. Never posts. |
 | [second-brain/find-in-vault](second-brain/skills/find-in-vault/) | Find places in a notes vault by a `vault-ref` name in their frontmatter instead of a hard-coded path, so skills keep working when you move folders. |
 
@@ -18,7 +19,7 @@ Clone the repo and link the skill folders you want into `~/.claude/skills/`:
 ```bash
 git clone https://github.com/bverbeken/skills.git ~/skills
 mkdir -p ~/.claude/skills
-for skill in ~/skills/conference-notes ~/skills/copy-formatted ~/skills/copy-next-prompt ~/skills/development/skills/* ~/skills/review/skills/*; do
+for skill in ~/skills/conference-notes ~/skills/copy-formatted ~/skills/copy-next-prompt ~/skills/remind-me ~/skills/development/skills/* ~/skills/review/skills/*; do
   ln -sfn "$skill" ~/.claude/skills/
 done
 ```
