@@ -4,6 +4,7 @@ Claude Code skills I use.
 
 | Skill | What it does |
 |---|---|
+| [add-todo](add-todo/) | Write `(todo: …)` anywhere in a message and Claude adds it to the right Things3 project, then carries on. `(todo today: …)` sets a day. |
 | [conference-notes](conference-notes/) | Live note-taking during conference talks: type short notes and snap slides from your phone, get structured Markdown notes. |
 | [copy-formatted](copy-formatted/) | Copy a reply or any part of the conversation to the macOS clipboard as rich text and Markdown, ready to paste. `/copy-formatted this response`. |
 | [copy-next-prompt](copy-next-prompt/) | Write a prompt for the next step you agreed on and copy it to the macOS clipboard, so you can `/clear` and paste it into a fresh session. `/copy-next-prompt`. |
@@ -19,7 +20,7 @@ Clone the repo and link the skill folders you want into `~/.claude/skills/`:
 ```bash
 git clone https://github.com/bverbeken/skills.git ~/skills
 mkdir -p ~/.claude/skills
-for skill in ~/skills/conference-notes ~/skills/copy-formatted ~/skills/copy-next-prompt ~/skills/remind-me ~/skills/development/skills/* ~/skills/review/skills/*; do
+for skill in ~/skills/add-todo ~/skills/conference-notes ~/skills/copy-formatted ~/skills/copy-next-prompt ~/skills/remind-me ~/skills/development/skills/* ~/skills/review/skills/*; do
   ln -sfn "$skill" ~/.claude/skills/
 done
 ```
