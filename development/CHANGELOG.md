@@ -2,6 +2,10 @@
 
 Changes in what the development skills do, newest first. Wording-only changes are left out.
 
+## 2026-12-02
+
+- `codebase-design` is gone. `tdd` no longer calls it.
+
 ## 2026-11-18
 
 - `draft-pr` takes no seams anymore, and a PR description has no `## Seams I chose` section.

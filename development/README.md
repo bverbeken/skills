@@ -10,7 +10,6 @@ Skills for building software with an agent, from an issue to a draft PR. `prepar
 | `prepare` | Lists the decisions an issue leaves open, asks you about the ones that change what users see, what can be lost, names, where things live, scope, order of work or process, with `grilling`, and decides the details itself. Writes both in the issue under `## Decisions`. |
 | `grilling` | Asks you one question at a time, with a recommended answer, until every decision is settled. |
 | `tdd` | The red → green loop: what a good test is, where tests go, and one commit per green cycle. |
-| `codebase-design` | Shared words for designing deep modules: module, interface, depth, seam, adapter. |
 | `draft-pr` | Pushes the branch and opens a draft PR, with a description written from the commits and the diff. |
 
 `draft-pr` uses `review-description`, from the [review](../review/) skills in this repo. Install those too.
@@ -75,11 +74,10 @@ A status counts as mapped only when your docs map it, also when your tracker has
 
 ## Credits
 
-`implement`, `tdd`, `grilling` and `codebase-design` come from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, © Matt Pocock), commit `49dd158` (2026-10-09). Each has Matt's license in its folder. `prepare` and `draft-pr` are mine.
+`implement`, `tdd` and `grilling` come from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, © Matt Pocock), commit `49dd158` (2026-10-09). Each has Matt's license in its folder. `prepare` and `draft-pr` are mine.
 
 | Skill | Upstream path | Changes |
 |---|---|---|
-| codebase-design | skills/engineering/codebase-design | none |
 | grilling | skills/productivity/grilling | asks one question at a time (most decisions depending on it first), not a full round; skips its closing question when the calling skill confirms itself |
 | implement | skills/engineering/implement | only builds: the review and the PR are separate steps; fixes the review findings it gets; removes the local branches whose PR is merged, with their worktrees, before it creates a worktree; commits as it goes, one small commit per step, instead of once at the end; asks a new open decision through `prepare`; stops on a setup failure, or an existing test that also hits its time limit on the base, and never works around it; runs every test run with a time limit, through its `run-tests` script; `--afk` builds without asking |
 | tdd | skills/engineering/tdd | refers to `review` instead of `code-review`; adds the rule "commit on green" (one commit per cycle); takes confirmed seams from the issue's `## Decisions` and asks about others through `prepare`, or picks them itself with `--afk` |
