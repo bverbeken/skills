@@ -16,7 +16,7 @@ Skills for building software with an agent, from an issue to a draft PR. `prepar
 
 ## Install
 
-Link the skill folders into `~/.claude/skills/`, together with the review skills. The steps are in the [README of this repo](../README.md#install). [`CHANGELOG.md`](CHANGELOG.md) lists what changed.
+Install the `bver` plugin, which holds the review skills too. The steps are in the [README of this repo](../README.md#install). [`CHANGELOG.md`](CHANGELOG.md) lists what changed.
 
 ## Set up your project
 

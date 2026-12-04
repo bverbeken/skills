@@ -15,25 +15,13 @@ Claude Code skills I use.
 
 ## Install
 
-Clone the repo and link the skill folders you want into `~/.claude/skills/`:
-
-```bash
-git clone https://github.com/bverbeken/skills.git ~/skills
-mkdir -p ~/.claude/skills
-for skill in ~/skills/add-todo ~/skills/conference-notes ~/skills/copy-formatted ~/skills/copy-next-prompt ~/skills/remind-me ~/skills/development/skills/* ~/skills/review/skills/*; do
-  ln -sfn "$skill" ~/.claude/skills/
-done
-```
-
-Link all of `review/skills/` together: the review skills need each other. The development skills need the review skills.
-
-To update, run `git pull` in `~/skills`, then the loop again: it links skills that are new and leaves the others as they are.
-
-You used the `review` plugin or copied the skills before? Run `/plugin uninstall review@bverbeken-skills`, or delete the copied skill folders from `~/.claude/skills/`, before you link.
-
-`second-brain` is a Claude Code plugin:
+The repo is one Claude Code plugin, `bver`:
 
 ```
 /plugin marketplace add bverbeken/skills
-/plugin install second-brain@bverbeken-skills
+/plugin install bver@bverbeken-skills
 ```
+
+The skills get the prefix `bver:`, for example `/bver:review 142` or `/bver:add-todo`. Saying "review 142" works too.
+
+You used the `review` or `second-brain` plugin, or linked the skills into `~/.claude/skills/` before? Uninstall the plugin (`/plugin uninstall second-brain@bverbeken-skills`) or delete those links first.
