@@ -78,7 +78,7 @@ On a conflict, in the merge or in the pop, resolve it yourself, run the tests as
 
 ## Build
 
-Call the Skill tool with "tdd" where possible, at pre-agreed seams.
+Call the Skill tool with "bver:tdd" where possible, at pre-agreed seams.
 
 Run typechecking regularly, single test files regularly, and the full test suite once at the end. Every test run, also the check before the first tdd cycle and the full suite, has a time limit: run it as `Test runs` below says.
 
