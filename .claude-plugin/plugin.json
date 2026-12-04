@@ -1,0 +1,12 @@
+{
+  "name": "bver",
+  "description": "Ben's Claude Code skills.",
+  "author": { "name": "Ben Verbeken" },
+  "repository": "https://github.com/bverbeken/skills",
+  "license": "MIT",
+  "skills": [
+    "./add-todo", "./conference-notes", "./copy-formatted",
+    "./copy-next-prompt", "./remind-me",
+    "./development/skills/", "./review/skills/", "./second-brain/skills/"
+  ]
+}
