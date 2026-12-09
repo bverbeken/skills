@@ -5,7 +5,7 @@
   "repository": "https://github.com/bverbeken/skills",
   "license": "MIT",
   "skills": [
-    "./add-todo", "./conference-notes", "./copy-formatted",
+    "./add-todo", "./archive", "./conference-notes", "./copy-formatted",
     "./copy-next-prompt", "./remind-me",
     "./development/skills/", "./review/skills/", "./second-brain/skills/"
   ]

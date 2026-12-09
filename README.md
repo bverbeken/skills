@@ -5,6 +5,7 @@ Claude Code skills I use.
 | Skill | What it does |
 |---|---|
 | [add-todo](add-todo/) | Write `(todo: …)` anywhere in a message and Claude adds it to the right Things3 project, then carries on. `(todo today: …)` sets a day. |
+| [archive](archive/) | Archive the session you are in, from the keyboard. Only in the Claude desktop app. `/archive`. |
 | [conference-notes](conference-notes/) | Live note-taking during conference talks: type short notes and snap slides from your phone, get structured Markdown notes. |
 | [copy-formatted](copy-formatted/) | Copy a reply or any part of the conversation to the macOS clipboard as rich text and Markdown, ready to paste. `/copy-formatted this response`. |
 | [copy-next-prompt](copy-next-prompt/) | Write a prompt for the next step you agreed on and copy it to the macOS clipboard, so you can `/clear` and paste it into a fresh session. `/copy-next-prompt`. |
