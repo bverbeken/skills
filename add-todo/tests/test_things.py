@@ -18,7 +18,7 @@ class FakeThings:
             {"id": "P2", "name": "Setup", "area": "AI"},
             {"id": "P3", "name": "Setup", "area": "Work"},
         ]
-        self.todos = {"P1": [{"id": "T1", "name": "Renew passport"}], "P2": [], "P3": [],
+        self.todos = {"P1": [{"id": "T1", "name": "Renew passport"}], "P2": [{"id": "R1", "name": "Daily Review", "repeats": True}], "P3": [],
                       "inbox": [], "today": [], "upcoming": [], "someday": []}
         self.links = []
         self.accepts_links = True
@@ -31,7 +31,8 @@ class FakeThings:
         if operation == "todos":
             return list(self.todos[question.get("project") or question["list"]])
         if operation == "complete":
-            return {"name": "Renew passport", "status": "completed"} if question["id"] == "T1" else {"error": "No to-do"}
+            return {"T1": {"name": "Renew passport", "status": "completed"},
+                    "R1": {"name": "Daily Review", "repeats": True}}.get(question["id"], {"error": "No to-do"})
 
     def open(self, link):
         fields = {k: v[0] for k, v in parse_qs(urlsplit(link).query).items()}
@@ -67,6 +68,12 @@ class ThingsTest(unittest.TestCase):
 
     def test_lists_the_todos_of_several_projects(self):
         self.assertEqual(self.run_things("todos", "home", "P2"), "# Home\nT1\tRenew passport\n# Setup\n")
+
+    def test_a_repeating_template_is_not_listed(self):
+        self.assertEqual(self.run_things("todos", "P2"), "# Setup\n")
+
+    def test_a_repeating_template_is_not_checked_off(self):
+        self.assert_fails('"Daily Review" repeats. Check off its copy for today instead.', "done", "R1")
 
     def test_adds_to_a_project_under_a_heading(self):
         self.assertEqual(self.run_things("add", "Paint", "--project", "Home", "--heading", "Later"),

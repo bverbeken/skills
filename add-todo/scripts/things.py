@@ -94,16 +94,20 @@ def projects(args):
             print(project["id"], project["area"], project["name"], sep="\t")
 
 
+def open_todos(**place):
+    return [todo for todo in ask_things("todos", **place) if not todo.get("repeats")]
+
+
 def todos(args):
     open_projects = ask_things("projects")
     for project in [find_project(wanted, open_projects) for wanted in args.project]:
         print(f'# {project["name"]}')
-        for todo in ask_things("todos", project=project["id"]):
+        for todo in open_todos(project=project["id"]):
             print(todo["id"], todo["name"], sep="\t")
 
 
 def show_list(args):
-    for todo in ask_things("todos", list=args.command):
+    for todo in open_todos(list=args.command):
         print(todo["id"], todo["name"], sep="\t")
 
 
@@ -126,6 +130,8 @@ def done(args):
     answer = ask_things("complete", id=args.id)
     if "error" in answer:
         raise ThingsError(answer["error"])
+    if answer.get("repeats"):
+        raise ThingsError(f'"{answer["name"]}" repeats. Check off its copy for today instead.')
     if answer["status"] != "completed":
         raise ThingsError(f'"{answer["name"]}" is still {answer["status"]}')
     print("done", args.id, answer["name"], sep="\t")
