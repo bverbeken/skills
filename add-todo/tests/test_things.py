@@ -46,7 +46,7 @@ class FakeThings:
             return self.tagged.get(question["tag"], [])
         if operation == "activity":
             return self.activity
-        if operation in ("set-project", "schedule", "cancel"):
+        if operation in ("set-project", "schedule", "cancel", "set-deadline"):
             if question["id"] == "T9":
                 return {"error": "No to-do with id T9"}
             self.changes.append((operation, question))
@@ -176,8 +176,12 @@ class ThingsTest(unittest.TestCase):
         self.run_things("move", "T1", "--when", "someday")
         self.assertEqual(self.things.moves, [("Someday", ["T1"])])
 
-    def test_move_needs_a_project_or_a_when(self):
-        self.assert_fails("Give --project, --when or both", "move", "T1")
+    def test_move_sets_a_deadline(self):
+        self.assertEqual(self.run_things("move", "T1", "--deadline", "2027-01-14"), "moved\tT1\tRenew passport\n")
+        self.assertEqual(self.things.changes, [("set-deadline", {"id": "T1", "date": "2027-01-14"})])
+
+    def test_move_needs_a_project_a_when_or_a_deadline(self):
+        self.assert_fails("Give --project, --when or --deadline", "move", "T1")
 
     def test_cancels_a_todo(self):
         self.assertEqual(self.run_things("cancel", "T1"), "canceled\tT1\tRenew passport\n")

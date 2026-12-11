@@ -75,6 +75,12 @@ def check_when(when):
     raise argparse.ArgumentTypeError("use today, evening, tomorrow, someday or YYYY-MM-DD")
 
 
+def check_date(value):
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        return value
+    raise argparse.ArgumentTypeError("use YYYY-MM-DD")
+
+
 def check_move_when(when):
     if when in ("today", "anytime", "someday") or re.fullmatch(r"\d{4}-\d{2}-\d{2}", when):
         return when
@@ -198,9 +204,11 @@ def change(operation, **question):
 
 
 def move(args):
-    if not args.project and not args.when:
-        raise ThingsError("Give --project, --when or both")
+    if not args.project and not args.when and not args.deadline:
+        raise ThingsError("Give --project, --when or --deadline")
     answer = None
+    if args.deadline:
+        answer = change("set-deadline", id=args.id, date=args.deadline)
     if args.project:
         answer = change("set-project", id=args.id, project=find_project(args.project, open_projects())["id"])
     if args.when in ("anytime", "someday"):
@@ -262,10 +270,11 @@ def parse(argv):
     command = commands.add_parser("stuck", help="open projects with no open to-do, or no change for --days")
     command.add_argument("--days", type=int, default=14)
     command.set_defaults(run=stuck)
-    command = commands.add_parser("move", help="move a to-do to a project, a day or a list")
+    command = commands.add_parser("move", help="move a to-do to a project, a day or a list, or give it a deadline")
     command.add_argument("id")
     command.add_argument("--project", help="name or id")
     command.add_argument("--when", type=check_move_when, help="today, anytime, someday or YYYY-MM-DD")
+    command.add_argument("--deadline", type=check_date, help="YYYY-MM-DD")
     command.set_defaults(run=move)
     command = commands.add_parser("cancel", help="cancel a to-do; Things keeps it in the Logbook")
     command.add_argument("id")

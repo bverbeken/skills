@@ -13,6 +13,11 @@ function day(value) {
   return local.toISOString().slice(0, 10);
 }
 
+function localDate(isoDay) {
+  const [year, month, dayOfMonth] = isoDay.split("-").map(Number);
+  return new Date(year, month - 1, dayOfMonth);
+}
+
 function existingToDo(app, id) {
   const toDo = app.toDos.byId(id);
   if (!toDo.exists(READ_LIMIT)) throw new Error(`No to-do with id ${id}`);
@@ -106,8 +111,11 @@ const operations = {
     }),
   schedule: (app, { id, date }) =>
     changed(app, id, (toDo) => {
-      const [year, month, dayOfMonth] = date.split("-").map(Number);
-      app.schedule(toDo, { for: new Date(year, month - 1, dayOfMonth) });
+      app.schedule(toDo, { for: localDate(date) });
+    }),
+  "set-deadline": (app, { id, date }) =>
+    changed(app, id, (toDo) => {
+      toDo.dueDate = localDate(date);
     }),
   cancel: (app, { id }) =>
     changed(app, id, (toDo) => {
