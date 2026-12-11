@@ -12,6 +12,7 @@ Claude Code skills I use.
 | [development](development/) | From an issue to a draft PR: asks you every open decision, builds the change test-first in its own worktree, and opens a draft PR. |
 | [remind-me](remind-me/) | Three-line recap of a session when you come back to it: what it was about, whether its memory is saved, and whether you can close it. `/remind-me`. |
 | [review](review/) | A full code review: eleven checks in parallel (tests, spec, bugs, performance, style, comments, refactoring, architecture, consumers, dependencies, description) and a GO / NO GO verdict. Never posts. |
+| [daily-review](daily-review/) | Walk through your Daily Review project in Things3 one step per message. The steps and their instructions live in Things; each step is checked off as soon as it is done, so you can stop and pick up later. `/daily-review`. |
 | [second-brain/find-in-vault](second-brain/skills/find-in-vault/) | Find places in a notes vault by a `vault-ref` name in their frontmatter instead of a hard-coded path, so skills keep working when you move folders. |
 
 ## Install

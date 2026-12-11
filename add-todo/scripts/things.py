@@ -88,8 +88,12 @@ def wait_for_new_todo(title, place, ids_before):
     raise ThingsError(f'Sent "{title}" to Things, but it did not show up. Look in Things before adding it again.')
 
 
+def open_projects():
+    return [project for project in ask_things("projects") if not project.get("repeats")]
+
+
 def projects(args):
-    for project in ask_things("projects"):
+    for project in open_projects():
         if args.area is None or project["area"].lower() == args.area.lower():
             print(project["id"], project["area"], project["name"], sep="\t")
 
@@ -98,12 +102,18 @@ def open_todos(**place):
     return [todo for todo in ask_things("todos", **place) if not todo.get("repeats")]
 
 
+def print_notes(notes):
+    for line in notes.splitlines():
+        print(f"\t{line}")
+
+
 def todos(args):
-    open_projects = ask_things("projects")
-    for project in [find_project(wanted, open_projects) for wanted in args.project]:
+    projects_now = open_projects()
+    for project in [find_project(wanted, projects_now) for wanted in args.project]:
         print(f'# {project["name"]}')
-        for todo in open_todos(project=project["id"]):
+        for todo in open_todos(project=project["id"], notes=args.notes):
             print(todo["id"], todo["name"], sep="\t")
+            print_notes(todo.get("notes") or "")
 
 
 def show_list(args):
@@ -118,7 +128,7 @@ def add(args):
     if args.heading and not args.project:
         raise ThingsError("A heading needs a project")
     check_tags_exist(args.tag)
-    project = find_project(args.project, ask_things("projects")) if args.project else None
+    project = find_project(args.project, open_projects()) if args.project else None
     place = place_of(project, args.when)
     ids_before = {todo["id"] for todo in ask_things("todos", **place)}
     open_link(add_link(title, project and project["id"], args.heading, args.when, args.notes, args.tag))
@@ -143,8 +153,9 @@ def parse(argv):
     command = commands.add_parser("projects", help="open projects: id, area, name")
     command.add_argument("--area")
     command.set_defaults(run=projects)
-    command = commands.add_parser("todos", help="open to-dos of one or more projects: id, name")
+    command = commands.add_parser("todos", help="open to-dos of one or more projects, in Things order: id, name")
     command.add_argument("project", nargs="+", help="name or id")
+    command.add_argument("--notes", action="store_true", help="also print each to-do's notes, indented")
     command.set_defaults(run=todos)
     for name in ("today", "inbox"):
         commands.add_parser(name, help=f"open to-dos in {name}: id, name").set_defaults(run=show_list)

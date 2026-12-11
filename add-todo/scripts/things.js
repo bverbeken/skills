@@ -6,14 +6,15 @@ const LIST_IDS = {
   someday: "TMSomedayListSource",
 };
 
-function openRows(source) {
+function openRows(source, withNotes) {
   const ids = source.id(READ_LIMIT);
   const names = source.name(READ_LIMIT);
   const statuses = source.status(READ_LIMIT);
+  const notes = withNotes ? source.notes(READ_LIMIT) : [];
   return ids
-    .map((id, index) => ({ id, name: names[index], status: statuses[index] }))
+    .map((id, index) => ({ id, name: names[index], status: statuses[index], notes: notes[index] }))
     .filter((row) => row.status === "open")
-    .map(({ id, name }) => ({ id, name }));
+    .map(({ id, name, notes }) => (withNotes ? { id, name, notes } : { id, name }));
 }
 
 function repeatingTemplateIds(app) {
@@ -36,11 +37,17 @@ function toDosIn(app, place) {
 }
 
 const operations = {
-  projects: (app) =>
-    openRows(app.projects).map((row) => ({ ...row, area: areaName(app.projects.byId(row.id)) })),
+  projects: (app) => {
+    const templates = repeatingTemplateIds(app);
+    return openRows(app.projects).map((row) => ({
+      ...row,
+      area: areaName(app.projects.byId(row.id)),
+      repeats: templates.has(row.id),
+    }));
+  },
   todos: (app, place) => {
     const templates = repeatingTemplateIds(app);
-    return openRows(toDosIn(app, place)).map((row) => ({ ...row, repeats: templates.has(row.id) }));
+    return openRows(toDosIn(app, place), place.notes).map((row) => ({ ...row, repeats: templates.has(row.id) }));
   },
   tags: (app) => app.tags.name(READ_LIMIT),
   complete: (app, { id }) => {

@@ -6,7 +6,7 @@
   "license": "MIT",
   "skills": [
     "./add-todo", "./archive", "./conference-notes", "./copy-formatted",
-    "./copy-next-prompt", "./remind-me",
+    "./copy-next-prompt", "./remind-me", "./daily-review",
     "./development/skills/", "./review/skills/", "./second-brain/skills/"
   ]
 }

@@ -17,8 +17,12 @@ class FakeThings:
             {"id": "P1", "name": "Home", "area": "Private"},
             {"id": "P2", "name": "Setup", "area": "AI"},
             {"id": "P3", "name": "Setup", "area": "Work"},
+            {"id": "P4", "name": "Daily Review", "area": "", "repeats": True},
+            {"id": "P5", "name": "Daily Review", "area": ""},
         ]
         self.todos = {"P1": [{"id": "T1", "name": "Renew passport"}], "P2": [{"id": "R1", "name": "Daily Review", "repeats": True}], "P3": [],
+                      "P4": [], "P5": [{"id": "S1", "name": "email", "notes": "Archive what needs nothing.\nThen reply."},
+                                       {"id": "S2", "name": "Bakker?", "notes": ""}],
                       "inbox": [], "today": [], "upcoming": [], "someday": []}
         self.links = []
         self.accepts_links = True
@@ -29,7 +33,8 @@ class FakeThings:
         if operation == "tags":
             return ["Waiting For"]
         if operation == "todos":
-            return list(self.todos[question.get("project") or question["list"]])
+            todos = self.todos[question.get("project") or question["list"]]
+            return [todo if question.get("notes") else {k: v for k, v in todo.items() if k != "notes"} for todo in todos]
         if operation == "complete":
             return {"T1": {"name": "Renew passport", "status": "completed"},
                     "R1": {"name": "Daily Review", "repeats": True}}.get(question["id"], {"error": "No to-do"})
@@ -71,6 +76,16 @@ class ThingsTest(unittest.TestCase):
 
     def test_a_repeating_template_is_not_listed(self):
         self.assertEqual(self.run_things("todos", "P2"), "# Setup\n")
+
+    def test_a_repeating_project_template_is_not_listed(self):
+        self.assertNotIn("P4", self.run_things("projects"))
+
+    def test_a_project_name_finds_todays_copy_and_not_its_template(self):
+        self.assertEqual(self.run_things("todos", "Daily Review"), "# Daily Review\nS1\temail\nS2\tBakker?\n")
+
+    def test_lists_todos_with_their_notes(self):
+        self.assertEqual(self.run_things("todos", "Daily Review", "--notes"),
+                         "# Daily Review\nS1\temail\n\tArchive what needs nothing.\n\tThen reply.\nS2\tBakker?\n")
 
     def test_a_repeating_template_is_not_checked_off(self):
         self.assert_fails('"Daily Review" repeats. Check off its copy for today instead.', "done", "R1")
