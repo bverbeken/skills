@@ -20,6 +20,6 @@ Reach Things with `"${CLAUDE_SKILL_DIR}/scripts/things.py"`, called `things.py` 
 
 3. **Look for a duplicate.** If a to-do in that project already covers it, add nothing.
 
-4. **Add it** with `things.py add "<title>" --project <id>`. Done when it prints `added`. On an error, report what it says instead of adding again: the to-do may already be in Things. Write the title as a short action in the user's words. Put context from the conversation that they will need later in `--notes`, for example which file or skill it is about. When the user names a heading, pass it with `--heading`; Things ignores a heading it doesn't know, so use their exact name.
+4. **Add it** with `things.py add "<title>" --project <id>`. Done when it prints `added`. On an error, report what it says instead of adding again: the to-do may already be in Things. Write the title as a short action in the user's words. When the to-do has a time, start the title with it in 24-hour format, for example `17:30 Pick up Willem at football`. Put context from the conversation that they will need later in `--notes`, for example which file or skill it is about. When the user names a heading, pass it with `--heading`; Things ignores a heading it doesn't know, so use their exact name.
 
 5. **Report in one line**, for example: `Added "Renew passport" to Home, on Today.` For a duplicate, name the existing to-do.

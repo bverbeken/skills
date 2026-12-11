@@ -5,7 +5,7 @@ description: Walk through today's Daily Review project in Things3, one step per 
 
 Today's Daily Review is a project in Things3. Each open to-do in it is one step. The steps and their instructions live in Things, not in this skill. Things is also the record of progress: a run that stops halfway picks up at the first open step.
 
-Reach Things with `"${CLAUDE_SKILL_DIR}/../add-todo/scripts/things.py"`, called `things.py` below.
+Reach Things with `"${CLAUDE_SKILL_DIR}/../add-todo/scripts/things.py"`, called `things.py` below. `things.py --help` lists every command, for example `tagged`, `stuck`, `move`, `cancel` and `order`; the notes of a step rely on them.
 
 1. **Get the steps.** Run `things.py todos "Daily Review" --notes`. It prints the open to-dos in Things order, each with its notes indented below it. It skips the repeating template, so this is today's copy.
    - `No open project`: say there is no Daily Review for today and stop.
