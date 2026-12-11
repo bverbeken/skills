@@ -55,6 +55,11 @@ class FakeThings:
             if question["id"] != "S2":
                 return {"error": "No to-do"}
             return {"name": "Bakker?", "notes": question["notes"]}
+        if operation == "complete-project":
+            open_todos = len(self.todos[question["id"]])
+            if open_todos:
+                return {"name": "Daily Review", "open": open_todos}
+            return {"name": "Daily Review", "status": "completed"}
         if operation == "complete":
             return {"T1": {"name": "Renew passport", "status": "completed"},
                     "R1": {"name": "Daily Review", "repeats": True}}.get(question["id"], {"error": "No to-do"})
@@ -194,6 +199,13 @@ class ThingsTest(unittest.TestCase):
     def test_order_refuses_a_project(self):
         self.assert_fails("P5 is a project", "order", "T1", "P5")
         self.assertEqual(self.things.moves, [])
+
+    def test_checks_off_a_project_without_open_todos(self):
+        self.things.todos["P5"] = []
+        self.assertEqual(self.run_things("done", "Daily Review"), "done\tP5\tDaily Review\n")
+
+    def test_a_project_with_open_todos_is_not_checked_off(self):
+        self.assert_fails('"Daily Review" still has 2 open to-dos', "done", "P5")
 
     def test_checks_off_a_todo(self):
         self.assertEqual(self.run_things("done", "T1"), "done\tT1\tRenew passport\n")

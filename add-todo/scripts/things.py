@@ -164,7 +164,26 @@ def add(args):
     print("added", todo["id"], project["name"] if project else place["list"], title, sep="\t")
 
 
+def matching_project(wanted):
+    try:
+        return find_project(wanted, open_projects())
+    except ThingsError:
+        return None
+
+
+def done_project(project):
+    answer = ask_things("complete-project", id=project["id"])
+    if answer.get("open"):
+        raise ThingsError(f'"{answer["name"]}" still has {answer["open"]} open to-dos')
+    if answer.get("status") != "completed":
+        raise ThingsError(f'"{answer["name"]}" is still {answer.get("status")}')
+    print("done", project["id"], answer["name"], sep="\t")
+
+
 def done(args):
+    project = matching_project(args.id)
+    if project:
+        return done_project(project)
     answer = ask_things("complete", id=args.id)
     if "error" in answer:
         raise ThingsError(answer["error"])
@@ -286,8 +305,8 @@ def parse(argv):
     command.add_argument("id")
     command.add_argument("text")
     command.set_defaults(run=set_notes)
-    command = commands.add_parser("done", help="check off a to-do")
-    command.add_argument("id")
+    command = commands.add_parser("done", help="check off a to-do, or a project without open to-dos")
+    command.add_argument("id", help="to-do id, or project name or id")
     command.set_defaults(run=done)
     return parser.parse_args(argv)
 

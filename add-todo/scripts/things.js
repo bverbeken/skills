@@ -127,6 +127,13 @@ const operations = {
     toDo.notes = notes;
     return { name: toDo.name(READ_LIMIT), notes: toDo.notes(READ_LIMIT) };
   },
+  "complete-project": (app, { id }) => {
+    const project = app.projects.byId(id);
+    const open = project.toDos.status(READ_LIMIT).filter((status) => status === "open").length;
+    if (open) return { name: project.name(READ_LIMIT), open };
+    project.status = "completed";
+    return { name: project.name(READ_LIMIT), status: project.status(READ_LIMIT) };
+  },
   complete: (app, { id }) => {
     if (app.projects.byId(id).exists(READ_LIMIT)) return { error: `${id} is a project, not a to-do` };
     const toDo = app.toDos.byId(id);

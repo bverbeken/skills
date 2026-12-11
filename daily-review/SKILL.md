@@ -10,7 +10,7 @@ Reach Things with `"${CLAUDE_SKILL_DIR}/../add-todo/scripts/things.py"`, called 
 1. **Get the steps.** Run `things.py todos "Daily Review" --notes`. It prints the open to-dos in Things order, each with its notes indented below it. It skips the repeating template, so this is today's copy.
    - `No open project`: say there is no Daily Review for today and stop.
    - `More than one project`: an older copy is still open. Ask which one to do, then use its id.
-   - No to-dos: say the review is done and stop.
+   - No to-dos: go to step 5.
 
 2. **Do the first open step.**
    - Notes present: follow them. They may name a script, a skill or a question to ask.
@@ -21,5 +21,7 @@ Reach Things with `"${CLAUDE_SKILL_DIR}/../add-todo/scripts/things.py"`, called 
 3. **Check it off** with `things.py done <id>` as soon as the step is done, before the next one. When the user says to skip a step, check it off too.
 
 4. **Next step.** Go back to step 2 with the next to-do from the list. Read the list again only when the user changed the Daily Review in Things.
+
+5. **Close the project.** When the last step is checked off, check off the project itself with `things.py done "Daily Review"` (or its id), and say the review is done. It refuses while a to-do is still open: then go back to step 1.
 
 Each message names the step and how many are left, for example `email (1 of 13)`.
