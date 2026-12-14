@@ -31,7 +31,7 @@ This skill doesn't know where the vault is. Take the vault root from the environ
 ## Find a ref
 
 ```bash
-grep -rlE --include='*.md' '^vault-ref:[[:space:]]*"?reading-list"?[[:space:]]*$' "$VAULT"
+grep -rlE --include='*.md' --exclude-dir='.*' '^vault-ref:[[:space:]]*"?reading-list"?[[:space:]]*$' "$VAULT"
 ```
 
 - **One hit:** that file is the place. If it's a folder note, the place is its folder (`dirname`).
@@ -40,12 +40,12 @@ grep -rlE --include='*.md' '^vault-ref:[[:space:]]*"?reading-list"?[[:space:]]*$
 
 Look the ref up each time you need it. Don't remember paths between sessions or write them back into skills; that's the problem this skill exists to avoid.
 
-Dot-folders (e.g. `.obsidian/`) are skipped by Obsidian; a plain `grep` still searches them, which is fine.
+The commands skip dot-folders (`.obsidian/`, `.git/`, `.claude/`), as Obsidian does. Tools keep copies of the vault there, such as Claude worktrees in `.claude/worktrees/`, and their refs are duplicates.
 
 ## List all refs
 
 ```bash
-grep -rhoE --include='*.md' '^vault-ref:.*' "$VAULT" | sort | uniq -c
+grep -rhoE --include='*.md' --exclude-dir='.*' '^vault-ref:.*' "$VAULT" | sort | uniq -c
 ```
 
 A count above 1 means a duplicate ref: report it.
