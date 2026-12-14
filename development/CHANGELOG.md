@@ -2,6 +2,10 @@
 
 Changes in what the development skills do, newest first. Wording-only changes are left out.
 
+## 2026-12-14
+
+- `draft-pr` finds the `review-description` check again, so the cold read of the PR title and body runs as written.
+
 ## 2026-12-02
 
 - `codebase-design` is gone. `tdd` no longer calls it.
